@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learning Check Pilot · MathsFunda</title>
+  <link rel="stylesheet" href="./css/site.css" />
+  <style>
+    .pilot-box { max-width: 720px; margin: 2rem auto; padding: 1.5rem; }
+    .pilot-q { font-size: 1.1rem; margin: 1rem 0; }
+    .pilot-input { width: 100%; min-height: 120px; padding: 0.75rem; font-size: 1rem; }
+    .pilot-nav { display: flex; gap: 0.75rem; margin-top: 1rem; }
+    .pilot-progress { color: #555; margin-bottom: 0.5rem; }
+    .parent-area { margin-top: 2rem; padding: 1rem; border: 1px dashed #ccc; }
+  </style>
+</head>
+<body>
+  <main class="pilot-box">
+    <h1>Learning Check — Chapter 13</h1>
+    <p class="lede">Let's see what you already know! There are no marks to worry about. Just give it a try.</p>
+    <div id="stage-label"></div>
+    <div id="progress" class="pilot-progress"></div>
+    <div id="question" class="pilot-q"></div>
+    <textarea id="answer" class="pilot-input" placeholder="Type your answer here..."></textarea>
+    <div class="pilot-nav">
+      <button id="prev">Previous</button>
+      <button id="next">Next</button>
+      <button id="save">Save &amp; Pause</button>
+    </div>
+    <div id="parent-area" class="parent-area" hidden>
+      <h3>Parent observations (private)</h3>
+      <textarea id="parent-note" class="pilot-input" placeholder="Observations..."></textarea>
+      <label>Assistance: <select id="assist"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+      <label>Confidence: <select id="conf"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    </div>
+    <div id="export-area" style="margin-top:1rem;"></div>
+  </main>
+  <script type="module" src="./js/pilot.js"></script>
+</body>
+</html>

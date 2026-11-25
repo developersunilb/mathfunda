@@ -19,6 +19,7 @@ export default defineConfig({
         formulas: page("formulas"),
         vocabulary: page("vocabulary"),
         examPapers: page("exam-papers"),
+        pilot: page("pilot"),
         methods: page("methods"),
         admin: page("admin"),
         pilottest: page("pilottest"),
