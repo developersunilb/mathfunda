@@ -1138,6 +1138,29 @@ const LESSON_STRATEGIES = {
       ],
     },
   },
+  "linear-equations-two-vars": {
+    conceptId: "linear-equations-two-vars",
+    lessonSlug: "linear-equations",
+    learningGoal: "Understand linear equations in two variables, their infinite solutions, graphical representation, and simultaneous equations.",
+    composition: "enhanced",
+    prerequisiteConcepts: [],
+    teachingStrategy: { primary: "worked-example", supporting: ["visual"], interaction: "none" },
+    experience: {
+      blocks: [
+        { type: "prediction", title: "What do you think?", placement: "before", content: "For x + y = 6, can you find more than one pair (x, y) that works?" },
+        { type: "explain", title: "Explain it", placement: "after", content: "Why do all solutions of a linear equation in two variables lie on the same straight line?" },
+        { type: "memory-hook", title: "Remember this", placement: "after", content: "A linear equation in two variables has infinitely many real solutions; graphically they form a straight line." },
+      ],
+    },
+    misconceptionEntries: [
+      { id: "lin-eq-one-solution", description: "A linear equation in two variables has only one solution.", correction: "It has infinitely many real solutions." },
+      { id: "lin-eq-joining-points", description: "Solutions are only the discrete pairs listed.", correction: "Every point on the line is a solution." },
+    ],
+    memoryJourney: [
+      { id: "lin-eq-recall-1", prompt: "Find three solutions of 2x + y = 10.", answer: "e.g. (0,10), (1,8), (5,0)" },
+      { id: "lin-eq-recall-2", prompt: "What does the intersection of two lines represent?", answer: "The simultaneous solution." },
+    ],
+  },
 };
 
 /**

@@ -122,6 +122,7 @@ const CHAPTER_TO_CONCEPT_ID = {
   "geometry-basics": "geo-circle-area",
   "foundation-4-powers-and-roots": "numbers-exponents",
   "foundation-1-numbers-and-signs": "numbers-hcf-lcm",
+  "linear-equations": "linear-equations-two-vars",
 };
 
 let pages = [];
