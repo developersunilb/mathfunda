@@ -349,3 +349,25 @@ if (isUnlocked()) {
 document.querySelector("#parent-save-json").addEventListener("click", saveResultsJSON);
 document.querySelector("#parent-save-pdf").addEventListener("click", saveResultsPDF);
 document.querySelector("#parent-clear-results").addEventListener("click", clearResults);
+
+document.querySelector("#parent-load-json").addEventListener("change", (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!Array.isArray(parsed)) {
+        showToast("Invalid file format: expected a JSON array of results.");
+        return;
+      }
+      localStorage.setItem("mathfunda-diagnostic-results", JSON.stringify(parsed));
+      showToast("Diagnostic results loaded.");
+      renderDashboard();
+    } catch {
+      showToast("Invalid JSON file.");
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+});
