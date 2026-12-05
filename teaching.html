@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#176b54" />
+    <meta name="description" content="MathsFunda Teaching Mode — parent-led teaching sessions for CBSE Class 9 Mathematics." />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Teaching Mode" />
+    <link rel="stylesheet" href="./css/site.css" />
+    <title>Teaching Mode · MathsFunda</title>
+  </head>
+  <body class="site-body teaching-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="site-brand" href="./index.html" aria-label="MathsFunda home">
+        <span class="brand-mark">∑</span>
+        <span class="brand-copy">
+          <strong>MathsFunda</strong>
+          <small>Class 9 · Teaching Mode</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./index.html">Home</a>
+        <a href="./flashcards.html">Flashcards</a>
+        <a href="./formulas.html">Formula vault</a>
+        <a href="./vocabulary.html">Maths vocabulary</a>
+        <a href="./methods.html">How to remember</a>
+      </nav>
+      <a class="nav-cta" href="./index.html">Return to home</a>
+    </header>
+
+    <main id="main" class="teaching-page">
+      <div id="tm-toast" class="tm-toast" role="status" aria-live="polite"></div>
+
+      <!-- Session browser (default view) -->
+      <section id="tm-browser-view" class="tm-view tm-view-active">
+        <div class="tm-view-header">
+          <h1>Teaching Mode</h1>
+          <p class="tm-subtitle">Parent-led teaching sessions · Chapter 13 pilot · 40 sessions before 15 Jan 2027</p>
+        </div>
+
+        <div class="tm-browser-container" id="tm-browser-container">
+          <!-- Rendered by teaching-mode.js -->
+        </div>
+      </section>
+
+      <!-- Session player (shown when a session is opened) -->
+      <section id="tm-player-view" class="tm-view tm-view-hidden">
+        <div class="tm-view-header">
+          <button class="tm-btn tm-btn-quiet tm-back-btn" id="tm-back-to-browser">← Back to sessions</button>
+          <h1 id="tm-player-title">Session</h1>
+        </div>
+        <div class="tm-player-container" id="tm-player-container">
+          <!-- Rendered by teaching-mode.js -->
+        </div>
+      </section>
+
+      <!-- Coverage tracker -->
+      <section id="tm-coverage-view" class="tm-view tm-view-hidden">
+        <div class="tm-view-header">
+          <button class="tm-btn tm-btn-quiet tm-back-btn" id="tm-back-to-browser2">← Back to sessions</button>
+          <h1>Coverage tracker</h1>
+        </div>
+        <div class="tm-coverage-container" id="tm-coverage-container">
+          <!-- Rendered by teaching-mode.js -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="brand-mark">∑</span>
+        <div>
+          <strong>MathsFunda</strong>
+          <p>CBSE Class 9 mathematics · Teaching Mode</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="./index.html">Home</a>
+        <a href="./flashcards.html">Flashcards</a>
+        <a href="./formulas.html">Formula vault</a>
+        <a href="./vocabulary.html">Maths vocabulary</a>
+        <a href="./methods.html">Memory methods</a>
+        <a href="./parent.html">Parent dashboard</a>
+      </nav>
+      <p class="footer-note">
+        Your progress is stored only in this browser. No accounts, no tracking, no data leaves your device.
+      </p>
+    </footer>
+
+    <div id="tm-toast" class="tm-toast" role="status" aria-live="polite"></div>
+
+    <script type="module">
+      import { renderSessionBrowser, renderSessionPlayer, renderCoverageTracker } from "./js/teaching-mode.js";
+
+      const browserView = document.getElementById("tm-browser-view");
+      const playerView = document.getElementById("tm-player-view");
+      const coverageView = document.getElementById("tm-coverage-view");
+      const browserContainer = document.getElementById("tm-browser-container");
+      const playerContainer = document.getElementById("tm-player-container");
+      const coverageContainer = document.getElementById("tm-coverage-container");
+
+      function showBrowser() {
+        browserView.classList.add("tm-view-active");
+        browserView.classList.remove("tm-view-hidden");
+        playerView.classList.add("tm-view-hidden");
+        playerView.classList.remove("tm-view-active");
+        coverageView.classList.add("tm-view-hidden");
+        coverageView.classList.remove("tm-view-active");
+        renderSessionBrowser(browserContainer, openSession);
+        renderCoverageTracker(coverageContainer);
+      }
+
+      function openSession(sessionId) {
+        const sessions = import("./js/teaching-content.js").then((m) => {
+          const session = m.getSessionById(sessionId);
+          if (!session) return;
+          browserView.classList.add("tm-view-hidden");
+          browserView.classList.remove("tm-view-active");
+          playerView.classList.add("tm-view-active");
+          playerView.classList.remove("tm-view-hidden");
+          coverageView.classList.add("tm-view-hidden");
+          coverageView.classList.remove("tm-view-active");
+          renderSessionPlayer(playerContainer, session);
+          document.getElementById("tm-player-title").textContent = `${session.chapter} · ${session.topic}`;
+        });
+      }
+
+      document.getElementById("tm-back-to-browser").addEventListener("click", showBrowser);
+      document.getElementById("tm-back-to-browser2").addEventListener("click", showBrowser);
+
+      // Resume: if last session exists, offer to resume on load
+      showBrowser();
+    </script>
+  </body>
+</html>
