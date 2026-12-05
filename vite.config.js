@@ -21,6 +21,8 @@ export default defineConfig({
         pilotPersonalisedPath: page("pilot-personalised-path"),
         methods: page("methods"),
         admin: page("admin"),
+        parent: page("parent"),
+        confirmation: page("confirmation"),
         pilottest: page("pilottest"),
         studyPlanPersonalized: page("study-plan-personalized"),
         teaching: page("teaching"),
