@@ -327,6 +327,25 @@
           /* service workers unavailable: continue normally */
         }
 
+        // Drop the old PWA service worker so it can no longer serve stale pages.
+        // public/sw.js performs the same cleanup for clients that never load
+        // this script because their cached HTML is being served by the old worker.
+        try {
+          if (navigator.serviceWorker) {
+            navigator.serviceWorker.getRegistrations().then(function (registrations) {
+              registrations.forEach(function (registration) { registration.unregister(); });
+            });
+          }
+          if (window.caches && caches.keys) {
+            caches.keys().then(function (keys) {
+              keys.filter(function (key) { return /workbox|precache|mathfunda|pwa/i.test(key); })
+                .forEach(function (key) { caches.delete(key); });
+            });
+          }
+        } catch (error) {
+          /* cache cleanup is best-effort */
+        }
+
         window.setTimeout(function () {
           var el = document.getElementById("formula-of-day");
           if (el && /Loading/.test(el.textContent)) {
