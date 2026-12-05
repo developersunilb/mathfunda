@@ -332,7 +332,7 @@ export function renderSessionPlayer(container, session, onStatusChange, onNoteCh
   `;
 
   // Render initial section
-  renderSection(container.querySelector("#tm-section-content"), session, "introduction");
+  renderSection(container, session, "introduction");
 
   // Section navigation
   container.querySelectorAll(".tm-section-btn").forEach((btn) => {

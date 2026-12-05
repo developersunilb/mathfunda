@@ -98,6 +98,7 @@
 
     <script type="module">
       import { renderSessionBrowser, renderSessionPlayer, renderCoverageTracker } from "./js/teaching-mode.js";
+      import { getSessionById } from "./js/teaching-content.js";
 
       const browserView = document.getElementById("tm-browser-view");
       const playerView = document.getElementById("tm-player-view");
@@ -118,18 +119,16 @@
       }
 
       function openSession(sessionId) {
-        const sessions = import("./js/teaching-content.js").then((m) => {
-          const session = m.getSessionById(sessionId);
-          if (!session) return;
-          browserView.classList.add("tm-view-hidden");
-          browserView.classList.remove("tm-view-active");
-          playerView.classList.add("tm-view-active");
-          playerView.classList.remove("tm-view-hidden");
-          coverageView.classList.add("tm-view-hidden");
-          coverageView.classList.remove("tm-view-active");
-          renderSessionPlayer(playerContainer, session);
-          document.getElementById("tm-player-title").textContent = `${session.chapter} · ${session.topic}`;
-        });
+        const session = getSessionById(sessionId);
+        if (!session) return;
+        browserView.classList.add("tm-view-hidden");
+        browserView.classList.remove("tm-view-active");
+        playerView.classList.add("tm-view-active");
+        playerView.classList.remove("tm-view-hidden");
+        coverageView.classList.add("tm-view-hidden");
+        coverageView.classList.remove("tm-view-active");
+        renderSessionPlayer(playerContainer, session);
+        document.getElementById("tm-player-title").textContent = `${session.chapter} · ${session.topic}`;
       }
 
       document.getElementById("tm-back-to-browser").addEventListener("click", showBrowser);
