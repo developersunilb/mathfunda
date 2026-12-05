@@ -1,0 +1,159 @@
+{
+  "pilotId": "pilot-ch13-2026-12-05",
+  "chapter": "Chapter 13 — Linear Equations in Two Variables",
+  "sourceFile": "pilot-ch13-2026-12-05.json",
+  "analysedAt": "2026-12-05T10:40:00Z",
+  "studentId": "local-device-only",
+  "summary": {
+    "totalQuestions": 19,
+    "answered": 19,
+    "correct": 17,
+    "incorrect": 2,
+    "completionByStage": {
+      "baseline": "5/5",
+      "comprehension": "4/4",
+      "application": "6/6",
+      "error": "2/2",
+      "retention": "2/2"
+    }
+  },
+  "strengths": [
+    "Understands the meaning of a linear equation in two variables and can generate solution pairs (b1, b2, b3).",
+    "Knows every linear equation in two variables has infinitely many solutions and can list several (c2, a1).",
+    "Converts equations to standard form ax+by+c=0 and identifies a, b, c correctly (a3).",
+    "Solves a pair of simultaneous equations by substitution and interprets the solution geometrically (a4, r2).",
+    "Models a real-world situation as x + y = 50 and gives valid price combinations (a5).",
+    "Recognises coincident lines (x+y=6 and 2x+2y=12) have infinitely many solutions (a6).",
+    "Correctly rejects the claim that (4,4) is the only solution of x+y=8 (e1).",
+    "Strong graphical understanding: solution = intersection point; graph of an equation is a line (b4, b5)."
+  ],
+  "weaknesses": [
+    {
+      "id": "W1",
+      "severity": "critical",
+      "type": "misconception",
+      "stage": "Stage 5 – Can You Spot the Mistake?",
+      "questionId": "e2",
+      "question": "A student substitutes (2,3) into 2x + 3y = 12 and calculates 2(2)+3(3)=4+9=13, then concludes that (2,3) is a solution. Identify the error and explain.",
+      "studentAnswer": "because it is written as 12 in the question.",
+      "diagnosis": "The student computed LHS = 13 but RHS = 12, so LHS != RHS. Despite seeing 13 != 12, the student still declared (2,3) a solution, reasoning 'because it is written as 12 in the question.' The student does not understand that a solution requires LHS = RHS after substitution; they treat the number appearing in the question as sufficient.",
+      "evidence": "Student answer: 'because it is written as 12 in the question.'",
+      "targetedAction": "Deliver the solution-checking misconception intervention. Teach: substitute x and y, evaluate LHS and RHS separately — it is a solution only if LHS == RHS. 13 != 12 means NOT a solution. Follow with corrective practice q-lin2-16 and q-lin2-17.",
+      "priority": 1
+    },
+    {
+      "id": "W2",
+      "severity": "high",
+      "type": "calculation / verification",
+      "stage": "Stage 6 – Remember & Try Again",
+      "questionId": "r1",
+      "question": "Find three solutions of 3x + y = 12. Explain how you found them.",
+      "studentAnswer": "(1,9), (2,6), (3,-6)",
+      "diagnosis": "(1,9): 3(1)+9 = 12 ✓ correct. (2,6): 3(2)+6 = 12 ✓ correct. (3,-6): 3(3)+(-6) = 9-6 = 3 != 12 ✗ incorrect. The student generated two correct solutions by pattern but failed on the third and did not verify by substitution.",
+      "evidence": "Third pair (3,-6) gives LHS 3, not 12.",
+      "targetedAction": "Build the verification habit: after proposing a solution, substitute it back and check LHS == RHS. Correct third solution for 3x+y=12 is (3,3) since 3(3)+3 = 12. Follow with corrective practice q-lin2-17 and q-lin2-18.",
+      "priority": 2
+    },
+    {
+      "id": "W3",
+      "severity": "low",
+      "type": "imprecision",
+      "stage": "Stage 1 – Let's Explore!",
+      "questionId": "b4",
+      "question": "What do you think happens when we draw a graph of an equation involving x and y?",
+      "studentAnswer": "we get a line, or curve",
+      "diagnosis": "Mostly correct (a linear equation graphs to a straight line), but 'or curve' shows slight imprecision. Also c4 mentioned 'parallel, intersecting etc.' without naming coincident lines explicitly, though a6 shows the student does understand coincident lines.",
+      "targetedAction": "Light review in the graph lesson: a linear equation in two variables always graphs to a straight line (not a curve). Reinforce coincident/parallel/intersecting cases.",
+      "priority": 3
+    }
+  ],
+  "misconceptionsToIntervene": [
+    {
+      "id": "lin-eq-solution-check",
+      "description": "How to Check Whether a Pair Is a Solution",
+      "targetedExplanation": "A solution is a pair of numbers that makes the equation true. Do not guess — follow these four steps every time.\n\nSTEP 1 — SOLVE: Understand what the question is asking. For \"Is (2,3) a solution of 2x + 3y = 12?\", you must put x = 2 and y = 3 into the equation and see whether both sides come out equal.\n\nSTEP 2 — SUBSTITUTE: Put the numbers in.\nLeft-hand side: 2(2) + 3(3) = 4 + 9 = 13\n\nSTEP 3 — COMPARE: Look at both sides.\nLeft-hand side = 13   Right-hand side = 12\nThey are NOT equal.\n\nSTEP 4 — CONFIRM: Decide. Since 13 ≠ 12, (2, 3) is NOT a solution. The number \"12\" that appears in the question is only the target value — it does not make every pair work.\n\nValid example to contrast:\nIs (0, 4) a solution of 2x + 3y = 12?\nLeft-hand side: 2(0) + 3(4) = 0 + 12 = 12\nRight-hand side: 12\nSince 12 = 12, (0, 4) IS a solution.\n\nKey habit: always compare the left-hand side and right-hand side after substitution. If they match, it is a solution. If they do not match, it is not.",
+      "correctiveQuestions": ["q-lin2-16", "q-lin2-17", "q-lin2-18", "q-lin2-19"],
+      "verificationRule": "SOLVE → SUBSTITUTE → COMPARE → CONFIRM: Understand the question, put the numbers into the equation, compare the left-hand side with the right-hand side, then decide whether the pair is a solution. Never declare a pair a solution just because a number appears in the question."
+    }
+  ],
+  "recommendedPath": [
+    {
+      "day": 1,
+      "phase": "Targeted repair",
+      "focus": "Check whether a pair is a solution",
+      "minutes": 45,
+      "tasks": [
+        "Read the verification teaching: SOLVE → SUBSTITUTE → COMPARE → CONFIRM.",
+        "Practice q-lin2-16: Is (2,3) a solution of 2x+3y=12? Work out LHS = 13 and RHS = 12, compare them, and decide.",
+        "Practice q-lin2-17: Is (3,-6) a solution of 3x+y=12? Work out LHS = 3 and RHS = 12, compare them, and decide.",
+        "Practice q-lin2-18: Is (0,12) a solution of 3x+y=12? Work out LHS = 12 and RHS = 12, compare them, and decide.",
+        "Practice q-lin2-19: Find a NEW solution of 3x+y=12 (not (1,9) or (2,6)) and verify it independently by substitution."
+      ],
+      "reflectionPrompts": [
+        {
+          "id": "d1-explain-e2",
+          "prompt": "In your own words, why is (2,3) not a solution of 2x + 3y = 12, even though the question says 12?"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "phase": "Targeted repair",
+      "focus": "Independent verification practice",
+      "minutes": 45,
+      "tasks": [
+        "Use a fresh equation: 2x + y = 10.",
+        "Find three different ordered pairs (x, y) that could be solutions.",
+        "Verify each pair independently: substitute into 2x + y = 10, compare the left-hand side with the right-hand side (10).",
+        "One of your pairs may be deliberately invalid — identify it and explain why it fails.",
+        "Explain why checking by substitution is necessary, even when a pair looks correct."
+      ],
+      "reflectionPrompts": [
+        {
+          "id": "d2-explain-why",
+          "prompt": "How do you know that each pair you found is actually a solution?"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "phase": "Consolidation",
+      "focus": "Repair secondary conceptual gaps",
+      "minutes": 45,
+      "tasks": [
+        "Activity A: Does the graph of x + y = 5 form a straight line or a curve? Explain why.",
+        "Activity B: What makes an equation linear in two variables? Explain in your own words.",
+        "Activity C: Why do the solution pairs of a linear equation lie on the same straight line?",
+        "Activity D: When two lines cross at (4, 2), what does that point mean for both equations?"
+      ],
+      "reflectionPrompts": [
+        {
+          "id": "d3-explain-line",
+          "prompt": "Why do the solution pairs of a linear equation lie on the same straight line?"
+        },
+        {
+          "id": "d3-explain-intersection",
+          "prompt": "When two lines cross at (4, 2), what does that point mean for both equations?"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "phase": "Consolidation",
+      "focus": "Apply ideas to unfamiliar problems",
+      "minutes": 60,
+      "tasks": [
+        "Explain in your own words: what does it mean for an ordered pair to be a solution of an equation?",
+        "Verify an ordered pair of your choice for an equation you select, showing the left-hand side and right-hand side comparison.",
+        "Explain why a linear equation in two variables produces a straight line when graphed.",
+        "Interpret the intersection of two lines: what does the crossing point represent?",
+        "Apply these ideas to an unfamiliar problem: write a linear equation for a real-world situation of your choice and give two valid solutions."
+      ],
+      "reflectionPrompts": []
+    }
+  ],
+  "prerequisitesMet": true,
+  "nextConcept": "alg-linear-eqns-2vars (Linear Equations in Two Variables)",
+  "linkedLessonSlug": "linear-equations",
+  "linkedChapter": "chapters/class-9/linear-equations.md"
+}

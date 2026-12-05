@@ -1,0 +1,149 @@
+{
+  "stageIndex": 4,
+  "qIndex": 1,
+  "answers": {
+    "b1": "x=3, y=3",
+    "b2": "2 is x and y is 4 so adding them makes 6.",
+    "b3": "(4, 0) or (0,8)",
+    "b4": "we get a line, or curve",
+    "b5": "it represents its common point of intersection.\n",
+    "c1": "ax+by+c=0\n",
+    "c2": "yes it can have more than one solution. (0,4) (6,0)\n(-3,6).",
+    "c3": "All linear equations solutions produce straight lines.\n",
+    "c4": "they could be parallel,intersecting ect.",
+    "a1": "(0,10) , (1,8) , (2,6)",
+    "a2": "Yes,it is a solution.\n4*3 -2*5=2\n12-10=2.",
+    "a3": "3x - 2y -8 = 0",
+    "a4": "x=6,y=3",
+    "a5": "(1,49) (2,48)",
+    "a6": "infintely many solutions, because they are coincident lines.",
+    "e1": "because there are other solutions. (6,2) (7,1)\n",
+    "e2": "because it is written as 12 in the question.",
+    "r1": "(1,9), (2,6), (3,-6)",
+    "r2": "looks like intersecting lines"
+  },
+  "parent": {
+    "b1": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-11-26T16:24:19.674Z"
+    },
+    "b2": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-11-26T16:25:05.139Z"
+    },
+    "b3": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-11-26T16:28:58.590Z"
+    },
+    "b4": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-11-26T16:32:32.065Z"
+    },
+    "b5": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-11-26T16:34:26.372Z"
+    },
+    "c1": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-11-26T16:35:19.533Z"
+    },
+    "c2": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-11-26T16:43:52.155Z"
+    },
+    "c3": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-11-26T16:47:32.063Z"
+    },
+    "c4": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-11-26T16:49:00.074Z"
+    },
+    "a1": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-12-01T08:10:11.999Z"
+    },
+    "a2": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-12-01T08:12:45.999Z"
+    },
+    "a3": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-12-01T08:13:45.007Z"
+    },
+    "a4": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-12-01T08:29:51.357Z"
+    },
+    "a5": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-12-01T08:33:49.887Z"
+    },
+    "a6": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-12-01T08:33:54.544Z"
+    },
+    "e1": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-12-01T08:35:47.396Z"
+    },
+    "e2": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-12-01T08:37:52.924Z"
+    },
+    "r1": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-12-05T10:22:33.668Z"
+    },
+    "r2": {
+      "note": "",
+      "assist": "A",
+      "conf": "3",
+      "ts": "2026-12-05T10:36:25.191Z"
+    }
+  },
+  "startedAt": "2026-11-26T16:18:34.314Z",
+  "completedStages": {
+    "baseline": "2026-11-26T16:34:26.373Z",
+    "comprehension": "2026-11-26T16:49:00.074Z",
+    "application": "2026-12-01T08:33:54.544Z",
+    "error": "2026-12-01T08:37:52.924Z",
+    "retention": "2026-12-05T10:36:25.191Z"
+  }
+}

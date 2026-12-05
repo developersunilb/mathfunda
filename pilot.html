@@ -6,12 +6,21 @@
   <title>Learning Check Pilot · MathsFunda</title>
   <link rel="stylesheet" href="./css/site.css" />
   <style>
-    .pilot-box { max-width: 720px; margin: 2rem auto; padding: 1.5rem; }
+    /* Pilot-specific layout only. Typography, colour and page spacing come from site.css. */
     .pilot-q { font-size: 1.1rem; margin: 1rem 0; }
     .pilot-input { width: 100%; min-height: 120px; padding: 0.75rem; font-size: 1rem; }
-    .pilot-nav { display: flex; gap: 0.75rem; margin-top: 1rem; }
-    .pilot-progress { color: #555; margin-bottom: 0.5rem; }
-    .lede { font-size: 1.05rem; color: #444; margin: 0.5rem 0 1.5rem; }
+    .pilot-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    .pilot-progress { color: var(--muted); margin-bottom: 0.5rem; }
+    .pilot-parent-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
+    .parent-area { margin-top: 1rem; padding: 1rem; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+    .pilot-review { margin: 0.75rem 0 1rem; font-size: 0.95rem; }
+    .pilot-review h4 { font-size: 1rem; margin: 1rem 0 0.35rem; }
+    .pilot-review dt { font-weight: 600; margin-top: 0.6rem; }
+    .pilot-review dd { margin: 0.15rem 0 0 1rem; white-space: pre-wrap; }
+    .pilot-parent-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    @media (max-width: 640px) {
+      .pilot-nav button { flex: 1 1 8rem; }
+    }
   </style>
 </head>
 <body class="site-body">
@@ -23,15 +32,27 @@
     <div id="question" class="pilot-q"></div>
     <textarea id="answer" class="pilot-input" placeholder="Type your answer here..."></textarea>
     <div class="pilot-nav">
-      <button id="prev">Previous</button>
-      <button id="next">Next</button>
-      <button id="save">Save &amp; Pause</button>
+      <button id="prev" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+      <button id="save" type="button">Save &amp; Pause</button>
     </div>
+    <p class="pilot-parent-toggle">
+      <button id="toggle-parent" class="quiet-button" type="button" aria-expanded="false" aria-controls="parent-area">Parent tools</button>
+      <span>Notes, backup &amp; restore (or press Shift&nbsp;+&nbsp;P)</span>
+    </p>
     <div id="parent-area" class="parent-area" hidden>
       <h3>Parent observations (private)</h3>
       <textarea id="parent-note" class="pilot-input" placeholder="Observations..."></textarea>
       <label>Assistance: <select id="assist"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
       <label>Confidence: <select id="conf"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <p class="pilot-parent-actions">
+        <button id="download-progress" class="quiet-button" type="button">Download progress (JSON)</button>
+        <button id="import-progress" class="quiet-button" type="button">Restore from JSON</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden />
+        <button id="reset" class="quiet-button" type="button">Reset pilot progress</button>
+      </p>
+      <h3>Recorded answers</h3>
+      <div id="answer-review" class="pilot-review"></div>
     </div>
     <div id="export-area" style="margin-top:1rem;"></div>
   </main>

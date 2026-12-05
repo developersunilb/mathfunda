@@ -300,6 +300,31 @@ const QUESTION_BANK = {
     "3 pencils and 2 erasers cost ₹14; 2 pencils and 3 erasers cost ₹16.", "Find the cost of each",
     "Pencil ₹2, eraser ₹4", {}, 3, 5
   ),
+  "q-lin2-16": createSingleAnswerQuestion(
+    "q-lin2-16", "linear-equations-two-var",
+    "Is $(2,3)$ a solution of $2x+3y=12$?", "Yes or No",
+    "No", { conceptual: "Substitute: LHS = 2(2)+3(3) = 4+9 = 13, but RHS = 12. Since 13 != 12, (2,3) is NOT a solution." }, 1, 3
+  ),
+  "q-lin2-17": createSingleAnswerQuestion(
+    "q-lin2-17", "linear-equations-two-var",
+    "Is $(3,-6)$ a solution of $3x+y=12$?", "Yes or No",
+    "No", { conceptual: "Substitute: LHS = 3(3)+(-6) = 9-6 = 3, but RHS = 12. Since 3 != 12, (3,-6) is NOT a solution. Always check LHS == RHS." }, 1, 3
+  ),
+  "q-lin2-18": createSingleAnswerQuestion(
+    "q-lin2-18", "linear-equations-two-var",
+    "Is $(0,12)$ a solution of $3x+y=12$?", "Yes or No",
+    "Yes", { conceptual: "Substitute: LHS = 3(0)+12 = 0+12 = 12, and RHS = 12. Since LHS == RHS, (0,12) IS a solution." }, 1, 3
+  ),
+  "q-lin2-19": createQuestion(
+    "q-lin2-19", "linear-equations-two-var",
+    "Find a third solution of $3x+y=12$ other than $(1,9)$ and $(2,6)$, then verify it.", "Find $(x,y)$ and check",
+    "$(3,3)$; $3(3)+3=9+3=12$ ✓",
+    [
+      step(1, "Choose $x=3$, then $3(3)+y=12 \\Rightarrow 9+y=12 \\Rightarrow y=3$", "Solve for $y$", "Pick any $x$ and solve for $y$.", {}),
+      step(2, "Check: $3(3)+3=9+3=12$", "Verify", "Substitute $(3,3)$ back: LHS = 12 = RHS, so it is a solution.", {}),
+    ],
+    { conceptual: "Always verify by substituting the pair back into the equation; LHS must equal RHS." }, 2, 5
+  ),
 
   // ---- Mensuration: Surface Area and Volume ----
   "q-sav-01": createSingleAnswerQuestion(
@@ -1160,6 +1185,22 @@ const LESSON_STRATEGIES = {
       { id: "lin-eq-recall-1", prompt: "Find three solutions of 2x + y = 10.", answer: "e.g. (0,10), (1,8), (5,0)" },
       { id: "lin-eq-recall-2", prompt: "What does the intersection of two lines represent?", answer: "The simultaneous solution." },
     ],
+    misconception: {
+      description: "Computes LHS != RHS when substituting a candidate pair, yet still declares the pair a solution (e.g. 2(2)+3(3)=13 != 12 for 2x+3y=12, but calls (2,3) a solution 'because it is written as 12 in the question').",
+      targetedExplanation: "An ordered pair (x, y) is a solution only if, after substitution, the left-hand side equals the right-hand side. For 2x + 3y = 12 with (2, 3): LHS = 2(2) + 3(3) = 4 + 9 = 13, but RHS = 12. Since 13 != 12, (2, 3) is NOT a solution. The number '12' appearing in the question does not make a pair a solution — equality of both sides does.",
+      errorSignals: [
+        {
+          errorCategory: "conceptual",
+          studentAnswerPattern: /solution|written as|because it is/i,
+        },
+        {
+          errorCategory: "conceptual",
+          studentAnswerPattern: /13|14|15/i,
+        },
+      ],
+      correctiveQuestions: ["q-lin2-16", "q-lin2-17", "q-lin2-18"],
+      verificationRule: "Always substitute the candidate pair into both sides and check LHS == RHS before declaring it a solution.",
+    },
   },
 };
 

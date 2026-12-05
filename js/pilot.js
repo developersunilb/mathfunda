@@ -33,14 +33,50 @@ const stages = [
   ]},
 ];
 
-function loadState() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { stageIndex: 0, qIndex: 0, answers: {}, parent: {}, startedAt: null, completedStages: {} }; }
-  catch { return { stageIndex: 0, qIndex: 0, answers: {}, parent: {}, startedAt: null, completedStages: {} }; }
+function defaultState() {
+  return { stageIndex: 0, qIndex: 0, answers: {}, parent: {}, startedAt: null, completedStages: {} };
 }
-function saveState(s) { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function sanitizeState(raw) {
+  if (!isPlainObject(raw)) return defaultState();
+
+  // Older or partial saves can be missing keys or point past the end of the
+  // question bank. Clamp them instead of letting render() throw, which would
+  // leave the page blank with dead buttons.
+  if (!Number.isInteger(raw.stageIndex) || raw.stageIndex < 0 || raw.stageIndex >= stages.length) raw.stageIndex = 0;
+  const questionCount = stages[raw.stageIndex].questions.length;
+  if (!Number.isInteger(raw.qIndex) || raw.qIndex < 0 || raw.qIndex >= questionCount) raw.qIndex = 0;
+
+  return {
+    ...defaultState(),
+    ...raw,
+    answers: isPlainObject(raw.answers) ? raw.answers : {},
+    parent: isPlainObject(raw.parent) ? raw.parent : {},
+    completedStages: isPlainObject(raw.completedStages) ? raw.completedStages : {},
+    startedAt: typeof raw.startedAt === "string" ? raw.startedAt : new Date().toISOString(),
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return sanitizeState(raw ? JSON.parse(raw) : null);
+  } catch {
+    return defaultState();
+  }
+}
+function saveState(s) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+  catch { /* storage may be blocked or full; keep the session working in memory */ }
+}
 
 let state = loadState();
 if (!state.startedAt) state.startedAt = new Date().toISOString();
+saveState(state);
 
 const stageLabel = document.querySelector("#stage-label");
 const progressEl = document.querySelector("#progress");
@@ -54,11 +90,18 @@ const parentNote = document.querySelector("#parent-note");
 const assistSel = document.querySelector("#assist");
 const confSel = document.querySelector("#conf");
 const exportArea = document.querySelector("#export-area");
+const resetBtn = document.querySelector("#reset");
+const downloadBtn = document.querySelector("#download-progress");
+const importBtn = document.querySelector("#import-progress");
+const importFile = document.querySelector("#import-file");
+const reviewEl = document.querySelector("#answer-review");
+const parentToggle = document.querySelector("#toggle-parent");
 
 function currentStage() { return stages[state.stageIndex]; }
 function currentQ() { return currentStage().questions[state.qIndex]; }
 
 function render() {
+  renderReview();
   const stage = currentStage();
   const q = currentQ();
   stageLabel.textContent = stage.label;
@@ -70,6 +113,8 @@ function render() {
   confSel.value = (state.parent[q.id] && state.parent[q.id].conf) || "3";
   prevBtn.disabled = state.qIndex === 0 && state.stageIndex === 0;
   nextBtn.textContent = (state.qIndex === stage.questions.length - 1 && state.stageIndex === stages.length - 1) ? "Finish" : "Next";
+  ansEl.disabled = false;
+  nextBtn.disabled = false;
   // retention gate: stage 6 (index 4) requires 24h after stage 4 completion
   if (stage.id === "retention") {
     const gate = state.completedStages && state.completedStages.application;
@@ -116,23 +161,112 @@ nextBtn.addEventListener("click", () => {
   }
   saveState(state); render();
 });
-saveBtn.addEventListener("click", () => { saveCurrent(); alert("Progress saved. You can resume later."); });
+saveBtn.addEventListener("click", () => { saveCurrent(); renderReview(); alert("Progress saved. You can resume later."); });
+resetBtn.addEventListener("click", () => {
+  if (!confirm("Clear all pilot answers on this device and start again?")) return;
+  state = defaultState();
+  state.startedAt = new Date().toISOString();
+  saveState(state);
+  exportArea.innerHTML = "";
+  render();
+});
 
-function renderExport() {
-  exportArea.innerHTML = "<h3>Pilot complete</h3><p>Export your data:</p><button id='export-btn'>Download JSON</button>";
-  document.querySelector("#export-btn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = "pilot-data.json"; a.click();
-    URL.revokeObjectURL(url);
+function downloadProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const date = new Date().toISOString().slice(0, 10);
+  a.href = url; a.download = `pilot-ch13-${date}.json`; a.click();
+  URL.revokeObjectURL(url);
+}
+downloadBtn.addEventListener("click", downloadProgress);
+
+importBtn.addEventListener("click", () => importFile.click());
+importFile.addEventListener("change", async () => {
+  const file = importFile.files && importFile.files[0];
+  importFile.value = "";
+  if (!file) return;
+
+  let parsed;
+  try {
+    parsed = JSON.parse(await file.text());
+  } catch {
+    alert("That file is not valid JSON. Nothing was changed.");
+    return;
+  }
+
+  if (!isPlainObject(parsed) || !isPlainObject(parsed.answers)) {
+    alert("That does not look like a pilot progress file. Nothing was changed.");
+    return;
+  }
+
+  const answered = Object.values(parsed.answers).filter((v) => String(v || "").trim() !== "").length;
+  const ok = confirm(
+    `Restore ${answered} saved answer(s) from "${file.name}"?\n\n` +
+    "This replaces the progress currently stored on this device."
+  );
+  if (!ok) return;
+
+  state = sanitizeState(parsed);
+  saveState(state);
+  exportArea.innerHTML = "";
+  render();
+  alert(`Progress restored. Continuing at ${currentStage().label}, question ${state.qIndex + 1}.`);
+});
+
+// Read-only summary of what is actually stored on this device. Shown only in
+// the parent area (Shift+P), never in the child's question flow.
+function renderReview() {
+  if (!reviewEl) return;
+  reviewEl.replaceChildren();
+
+  stages.forEach((stage) => {
+    const answered = stage.questions.filter((q) => String(state.answers[q.id] || "").trim() !== "");
+    const heading = document.createElement("h4");
+    heading.textContent = `${stage.label} — ${answered.length}/${stage.questions.length} answered`;
+    reviewEl.append(heading);
+
+    if (!answered.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "No answers saved yet.";
+      reviewEl.append(empty);
+      return;
+    }
+
+    const list = document.createElement("dl");
+    answered.forEach((q) => {
+      const dt = document.createElement("dt");
+      dt.textContent = q.text;
+      const dd = document.createElement("dd");
+      dd.textContent = state.answers[q.id];
+      list.append(dt, dd);
+    });
+    reviewEl.append(list);
   });
 }
 
-// toggle parent area with Shift+P
+function renderExport() {
+  exportArea.innerHTML = "<h3>Pilot complete</h3><p>Export your data:</p><button id='export-btn' type='button'>Download JSON</button>";
+  document.querySelector("#export-btn").addEventListener("click", downloadProgress);
+}
+
+// Parent tools are hidden by default. They can be opened with the visible
+// "Parent tools" button or with Shift+P.
+function setParentOpen(open) {
+  parentArea.hidden = !open;
+  if (parentToggle) parentToggle.setAttribute("aria-expanded", String(open));
+  if (open) {
+    renderReview();
+    parentArea.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+if (parentToggle) parentToggle.addEventListener("click", () => setParentOpen(parentArea.hidden));
+
 document.addEventListener("keydown", (e) => {
   if (e.shiftKey && e.key.toLowerCase() === "p") {
-    parentArea.hidden = !parentArea.hidden;
+    e.preventDefault();
+    setParentOpen(parentArea.hidden);
   }
 });
 

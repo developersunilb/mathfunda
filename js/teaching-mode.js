@@ -295,7 +295,7 @@ export function renderSessionPlayer(container, session, onStatusChange, onNoteCh
           <span class="tm-session-duration">${session.duration}</span>
         </div>
         <h1 class="tm-session-title">${session.chapter} · ${session.topic}</h1>
-        <p class="tm-session-unit">${s.unit} · ${s.weightage}</p>
+        <p class="tm-session-unit">${session.unit} · ${session.weightage}</p>
       </header>
 
       <div class="tm-player-body">
